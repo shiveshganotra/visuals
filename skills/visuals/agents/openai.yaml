@@ -1,0 +1,7 @@
+interface:
+  display_name: "Visuals"
+  short_description: "Design skills for dashboards, apps, and slides"
+  icon_small: "./assets/icon-64.png"
+  icon_large: "./assets/icon-512.png"
+  brand_color: "#173ADB"
+  default_prompt: "Use $visuals to review this design and show me which changes would make the main task easier."

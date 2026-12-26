@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+Thumbs.db
+.venv/
+.env
+.env.*
+node_modules/
+build/
+*.zip
+.hallmark/
+.taste-skill/
+.checks/
+.agents/
+.codex/

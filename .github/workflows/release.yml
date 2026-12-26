@@ -1,0 +1,35 @@
+name: Publish Visuals 1.0.0
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  publish:
+    # Publish on the initial main push, with a manual retry for the maintainer.
+    if: github.repository == 'shiveshganotra/visuals' && github.ref == 'refs/heads/main' && (github.event.created || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - name: Verify source and build the skill archive
+        run: |
+          python3 tools/check.py
+          python3 tools/package.py
+          cd build
+          sha256sum --check SHA256SUMS.txt
+      - name: Publish the skill archive and checksum
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SOURCE: ${{ github.sha }}
+        run: |
+          gh release create v1.0.0 --target "$SOURCE" --title 'Visuals 1.0.0' \
+            --notes-file docs/releases/v1.0.0.md \
+            build/visuals-v1.0.0.zip build/SHA256SUMS.txt
